@@ -8,7 +8,7 @@ using CrossSectionPlugin.Model;
 using CrossSectionPlugin.UnitTests.Helpers;
 using FluentAssertions;
 using NUnit.Framework;
-using Ploeh.AutoFixture;
+using AutoFixture;
 using Framework = FieldDataPluginFramework.DataModel.CrossSection;
 
 namespace CrossSectionPlugin.UnitTests.Mappers
@@ -19,7 +19,7 @@ namespace CrossSectionPlugin.UnitTests.Mappers
         private IFixture Fixture { get; set; }
         private ICrossSectionPointMapper CrossSectionPointMapper { get; set; }
 
-        [TestFixtureSetUp]
+        [OneTimeSetUp]
         public void FixtureSetup()
         {
             Fixture = new Fixture();
@@ -93,8 +93,8 @@ namespace CrossSectionPlugin.UnitTests.Mappers
         private CrossSectionPointV1 CreateV1PointWithoutDistanceAndElevation()
         {
             return Fixture.Build<CrossSectionPointV1>()
-                .With(point => point.Distance, null)
-                .With(point => point.Elevation, null)
+                .With(point => point.Distance, (double?)null)
+                .With(point => point.Elevation, (double?)null)
                 .Create();
         }
 

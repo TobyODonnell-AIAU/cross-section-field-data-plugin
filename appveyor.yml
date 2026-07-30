@@ -1,4 +1,4 @@
-image: Visual Studio 2017
+image: Visual Studio 2026
 
 platform: Any CPU
 configuration: Release
@@ -34,12 +34,16 @@ artifacts:
     name: ThePlugin
     type: file
 
+  - path: src\CrossSectionPlugin\deploy\Release\CrossSectionPlugin-net10.plugin
+    name: ThePlugin-net10
+    type: file
+
 deploy:
   - provider: GitHub
     tag: v$(APPVEYOR_BUILD_VERSION)
     release: CrossSection plugin $(APPVEYOR_BUILD_VERSION)
     description: ''
-    artifact: ThePlugin
+    artifact: ThePlugin, ThePlugin-net10
     auth_token: $(GITHUB_AUTH_TOKEN)
     on:
       is_not_pr: true

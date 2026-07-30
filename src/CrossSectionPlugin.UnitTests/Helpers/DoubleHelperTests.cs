@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using CrossSectionPlugin.Helpers;
 using NUnit.Framework;
-using Ploeh.AutoFixture;
+using AutoFixture;
 
 namespace CrossSectionPlugin.UnitTests.Helpers
 {
@@ -11,7 +11,7 @@ namespace CrossSectionPlugin.UnitTests.Helpers
     {
         private IFixture _fixture;
 
-        [TestFixtureSetUp]
+        [OneTimeSetUp]
         public void FixtureSetup()
         {
             _fixture = new Fixture();

@@ -8,7 +8,7 @@ using FieldDataPluginFramework.DataModel.ChannelMeasurements;
 using FluentAssertions;
 using NSubstitute;
 using NUnit.Framework;
-using Ploeh.AutoFixture;
+using AutoFixture;
 using Framework = FieldDataPluginFramework.DataModel.CrossSection;
 using ICrossSectionPoint = CrossSectionPlugin.Model.ICrossSectionPoint;
 using CrossSectionSurvey = CrossSectionPlugin.Model.CrossSectionSurvey;
@@ -51,7 +51,7 @@ namespace CrossSectionPlugin.UnitTests.Mappers
 
             var actual = _crossSectionMapper.MapCrossSection(_crossSectionSurvey);
 
-            actual.ShouldBeEquivalentTo(expectedCrossSectionSurvey);
+            actual.Should().BeEquivalentTo(expectedCrossSectionSurvey);
         }
 
         private Framework.CrossSectionSurvey CreateExpectedCrossSectionSurvey()

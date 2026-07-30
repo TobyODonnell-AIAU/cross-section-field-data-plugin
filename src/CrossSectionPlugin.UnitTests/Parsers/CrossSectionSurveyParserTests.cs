@@ -11,7 +11,7 @@ using CrossSectionPlugin.Model;
 using CrossSectionPlugin.Parsers;
 using FluentAssertions;
 using NUnit.Framework;
-using Ploeh.AutoFixture;
+using AutoFixture;
 
 namespace CrossSectionPlugin.UnitTests.Parsers
 {
@@ -32,7 +32,7 @@ namespace CrossSectionPlugin.UnitTests.Parsers
         private IFixture _fixture;
         private ICrossSectionParser _crossSectionParser;
 
-        [TestFixtureSetUp]
+        [OneTimeSetUp]
         public void FixtureSetup()
         {
             _fixture = new Fixture();
@@ -159,7 +159,7 @@ namespace CrossSectionPlugin.UnitTests.Parsers
 
             var result = _crossSectionParser.ParseFile(_stream);
 
-            result.Fields.ShouldBeEquivalentTo(expectedMetadata);
+            result.Fields.Should().BeEquivalentTo(expectedMetadata);
         }
 
         [Test]
@@ -280,7 +280,7 @@ namespace CrossSectionPlugin.UnitTests.Parsers
         private static void AssertCrossSectionMatchesExpected(CrossSectionSurvey result,
             IDictionary<string, string> expectedCrossSectionFields, List<CrossSectionPointV2> expectedPoints)
         {
-            result.Fields.ShouldBeEquivalentTo(expectedCrossSectionFields);
+            result.Fields.Should().BeEquivalentTo(expectedCrossSectionFields);
 
             result.Points.Should().HaveCount(expectedPoints.Count);
             for (var i = 0; i < result.Points.Count; i++)
